@@ -1,12 +1,16 @@
+## はじめの状態
 ![](https://github.com/kyamashiro/head-first-design-pattern/blob/master/chapter1/uml/diagram-7486228742237025780.png?raw=true)  
+共通の処理を抽象クラスに書きサブクラスが継承する。
+いわゆる差分プログラミング。
 
-飛ぶ振る舞いを基底クラスに追加したがDuckのすべてのサブクラスが飛ぶ必要はない。  
+## 飛ぶ振る舞いをもたせる必要が出てきた  
 ![](https://github.com/kyamashiro/head-first-design-pattern/blob/master/chapter1/uml/diagram-11612705252611201756.png?raw=true)
-
+飛ぶ振る舞いを基底クラスに追加したがDuckのすべてのサブクラスが飛ぶ必要はない。
 コードに対する局所的な更新によって、非局所的な副作用が発生してしまった。  
 再利用を目的とした継承は保守の観点ではあまり適切ではない。  
 すべてのサブクラスが飛ぶ振る舞いや鳴く振る舞いを持つべきではないことがわかっているので、継承は正しい解決策ではない。  
 
+## 継承ではなくインターフェースを使ってみても問題は解決しない
 ![](https://github.com/kyamashiro/head-first-design-pattern/blob/master/chapter1/uml/diagram-1072378415264570908.png?raw=true)
 
 継承ではなくインターフェースとして実装しても、インターフェースは振る舞いに対してコードの再利用ができないので問題は一部しか解決しない。
