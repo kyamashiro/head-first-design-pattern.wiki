@@ -1,6 +1,8 @@
 ## Observerパターンとは
 > Observerパターンは、オブジェクト間の1対多の依存関係を定義し、あるオブジェクトの状態が変化するとそれに依存しているすべてのオブジェクトが自動的に通知され更新されるようにする。
 
+![](https://github.com/kyamashiro/head-first-design-pattern/blob/master/observer/uml/diagram-16463665050777794805.png)
+
 ObserverパターンではPublisherをサブジェクトと呼び、Subscribeをオブザーバと呼ぶ。
 サブジェクトは状態を保持し制御(支配)するオブジェクト。一方で、オブザーバは状態を持たないが状態を使用できる。
 オブザーバは多数存在しサブジェクトの状態が変化した際に通知してもらう。
@@ -20,6 +22,8 @@ Observerインターフェースを実装した新しいクラスを作るだけ
 相互にやり取りするオブジェクト間には、疎結合設計を使用するようにする。
 
 ## 動き
+
+![](https://github.com/kyamashiro/head-first-design-pattern/blob/master/observer/uml/diagram-12107082312033135687.png)
 
 ```php
 // サブジェクト
