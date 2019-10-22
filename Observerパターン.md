@@ -21,7 +21,7 @@ Observerインターフェースを実装した新しいクラスを作るだけ
 
 ## 動き
 
-```
+```php
 // サブジェクト
 $weatherData = new WeatherData();
 // オブザーバにサブジェクトを注入
@@ -34,7 +34,134 @@ $weatherData->removeObserver($currentDisplay);
 $weatherData->notifyObservers();
 ```
 
-
 この場合、サブジェクトはWeatherDataであり、CurrentConditionDisplayやStatisticsDisplayの表示要素がオブザーバである。
-測定値が変化されると表示要素に通知し測定値が更新されオブザーバでいろいろな処理を行う。
-オブザーバは表示要素に必要な情報を取得するために、WeatherDataオブジェクトに自身を登録する。
+
+```php
+<?php
+
+namespace Observer;
+
+class CurrentConditionDisplay implements Observer, DisplayElement
+{
+    private float $temperature;
+    private float $humidity;
+    private Subject $weatherData;
+
+    /**
+     * CurrentConditionDisplay constructor.
+     * @param Subject $weatherData
+     */
+    public function __construct(Subject $weatherData)
+    {
+        $this->weatherData = $weatherData;
+        $weatherData->registerObserver($this);
+    }
+
+    public function display(): void
+    {
+        echo "現在の気象状況:温度{$this->temperature}度 湿度{$this->humidity}%\n";
+    }
+
+    public function update(float $temperature, float $humidity, float $pressure): void
+    {
+        $this->temperature = $temperature;
+        $this->humidity = $humidity;
+        $this->display();
+    }
+}
+```
+
+オブザーバは表示要素に必要な情報を取得するためにコンストラクタでWeatherDataサブジェクトを登録する。
+
+```php
+<?php
+
+namespace Observer;
+
+/**
+ * Class WeatherData
+ */
+class WeatherData implements Subject
+{
+    /**
+     * @var Observer[]
+     */
+    private array $observers;
+    /**
+     * @var float
+     */
+    private float $temperature;
+    /**
+     * @var float
+     */
+    private float $humidity;
+    /**
+     * @var float
+     */
+    private float $pressure;
+
+    /**
+     * WeatherData constructor.
+     */
+    public function __construct()
+    {
+        $this->observers = [];
+    }
+
+    /**
+     * WeatherDataの値の変化をオブザーバに伝えるためサブジェクトに登録する
+     * @param Observer $observer
+     */
+    public function registerObserver(Observer $observer): void
+    {
+        $this->observers[] = $observer;
+    }
+
+    /**
+     * @param Observer $observer
+     */
+    public function removeObserver(Observer $observer): void
+    {
+        foreach ($this->observers as $index => $observers) {
+            if ($observers === $observer) {
+                unset($this->observers[$index]);
+            }
+        }
+    }
+
+    /**
+     * オブザーバに通知する
+     */
+    public function notifyObservers(): void
+    {
+        foreach ($this->observers as $observer) {
+            $observer->update($this->temperature, $this->humidity, $this->pressure);
+        }
+    }
+
+    /**
+     * 気候状態をセットする
+     * オブザーバを登録した状態で気候状態をセットするとオブザーバに通知される
+     * @param float $temperature
+     * @param float $humidity
+     * @param float $pressure
+     */
+    public function setMeasurements(float $temperature, float $humidity, float $pressure): void
+    {
+        $this->temperature = $temperature;
+        $this->humidity = $humidity;
+        $this->pressure = $pressure;
+        $this->measurementsChanged();
+    }
+
+    /**
+     * 更新された設定値が設定されたら通知を送る
+     */
+    private function measurementsChanged(): void
+    {
+        $this->notifyObservers();
+    }
+}
+```
+
+測定値が変化する(setMeasurementsメソッド)とWeatherDataに登録されたオブザーバのupdateメソッドを使用してオブザーバ側で必要な処理を行う。
