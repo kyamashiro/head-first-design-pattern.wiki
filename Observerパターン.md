@@ -76,17 +76,21 @@ class CurrentConditionDisplay implements Observer, DisplayElement
 ```php
 <?php
 
-namespace Observer;
+namespace Observer\Builtin;
+
+use SplObjectStorage;
+use SplObserver;
+use SplSubject;
 
 /**
  * Class WeatherData
  */
-class WeatherData implements Subject
+class WeatherData implements SplSubject
 {
     /**
-     * @var Observer[]
+     * @var SplObjectStorage
      */
-    private array $observers;
+    private SplObjectStorage $observers;
     /**
      * @var float
      */
@@ -105,43 +109,41 @@ class WeatherData implements Subject
      */
     public function __construct()
     {
-        $this->observers = [];
+        $this->observers = new SplObjectStorage();
     }
 
     /**
-     * WeatherDataの値の変化をオブザーバに伝えるためサブジェクトに登録する
-     * @param Observer $observer
+     * @param SplObserver $observer
      */
-    public function registerObserver(Observer $observer): void
+    public function attach(SplObserver $observer): void
     {
-        $this->observers[] = $observer;
+        $this->observers->attach($observer);
     }
 
     /**
-     * @param Observer $observer
+     * @param SplObserver $observer
      */
-    public function removeObserver(Observer $observer): void
+    public function detach(SplObserver $observer): void
     {
-        foreach ($this->observers as $index => $observers) {
-            if ($observers === $observer) {
-                unset($this->observers[$index]);
-            }
+        $this->observers->detach($observer);
+    }
+
+    /**
+     * SplObjectStorageに登録されたオブザーバを取り出して通知する
+     */
+    public function notify(): void
+    {
+        $this->observers->rewind();
+        while ($this->observers->valid()) {
+            $observer = $this->observers->current();
+            /** @var SplObserver $observer */
+            $observer->update($this);
+            $this->observers->next();
         }
     }
 
     /**
-     * オブザーバに通知する
-     */
-    public function notifyObservers(): void
-    {
-        foreach ($this->observers as $observer) {
-            $observer->update($this->temperature, $this->humidity, $this->pressure);
-        }
-    }
-
-    /**
-     * 気候状態をセットする
-     * オブザーバを登録した状態で気候状態をセットするとオブザーバに通知される
+     * 気候情報をセットする
      * @param float $temperature
      * @param float $humidity
      * @param float $pressure
@@ -159,7 +161,23 @@ class WeatherData implements Subject
      */
     private function measurementsChanged(): void
     {
-        $this->notifyObservers();
+        $this->notify();
+    }
+
+    /**
+     * @return float
+     */
+    public function getTemperature(): float
+    {
+        return $this->temperature;
+    }
+
+    /**
+     * @return float
+     */
+    public function getHumidity(): float
+    {
+        return $this->humidity;
     }
 }
 ```
