@@ -165,3 +165,223 @@ class WeatherData implements Subject
 ```
 
 測定値が変化する(setMeasurementsメソッド)とWeatherDataに登録されたオブザーバのupdateメソッドを使用してオブザーバ側で必要な処理を行う。
+
+## PHPの[SplSubject](https://www.php.net/manual/ja/class.splsubject.php)と[SplObserver](https://www.php.net/manual/ja/class.splobserver.php)を使用した実装
+
+PHP Standard LibraryのSplSubjectとSplObserverインターフェースを用いればObserverパターンを実装できる。
+
+```php
+/**
+ * The <b>SplSubject</b> interface is used alongside
+ * <b>SplObserver</b> to implement the Observer Design Pattern.
+ * @link https://php.net/manual/en/class.splsubject.php
+ */
+interface SplSubject  {
+
+        /**
+         * Attach an SplObserver
+         * @link https://php.net/manual/en/splsubject.attach.php
+         * @param SplObserver $observer <p>
+	 * The <b>SplObserver</b> to attach.
+         * </p>
+         * @return void 
+         * @since 5.1.0
+         */
+        public function attach (SplObserver $observer);
+
+        /**
+         * Detach an observer
+         * @link https://php.net/manual/en/splsubject.detach.php
+         * @param SplObserver $observer <p>
+	 * The <b>SplObserver</b> to detach.
+         * </p>
+         * @return void 
+         * @since 5.1.0
+         */
+        public function detach (SplObserver $observer);
+
+        /**
+         * Notify an observer
+         * @link https://php.net/manual/en/splsubject.notify.php
+         * @return void 
+         * @since 5.1.0
+         */
+        public function notify ();
+
+}
+```
+
+```php
+/**
+ * The <b>SplObserver</b> interface is used alongside
+ * <b>SplSubject</b> to implement the Observer Design Pattern.
+ * @link https://php.net/manual/en/class.splobserver.php
+ */
+interface SplObserver  {
+
+        /**
+         * Receive update from subject
+         * @link https://php.net/manual/en/splobserver.update.php
+         * @param SplSubject $subject <p>
+	 * The <b>SplSubject</b> notifying the observer of an update.
+         * </p>
+         * @return void 
+         * @since 5.1.0
+         */
+        public function update (SplSubject $subject);
+
+}
+```
+
+```php
+<?php
+
+use SplObjectStorage;
+use SplObserver;
+use SplSubject;
+
+/**
+ * Class WeatherData
+ */
+class WeatherData implements SplSubject
+{
+    /**
+     * @var SplObjectStorage
+     */
+    private SplObjectStorage $observers;
+    /**
+     * @var float
+     */
+    private float $temperature;
+    /**
+     * @var float
+     */
+    private float $humidity;
+    /**
+     * @var float
+     */
+    private float $pressure;
+
+    /**
+     * WeatherData constructor.
+     */
+    public function __construct()
+    {
+        $this->observers = new SplObjectStorage();
+    }
+
+    /**
+     * @param SplObserver $observer
+     */
+    public function attach(SplObserver $observer): void
+    {
+        $this->observers->attach($observer);
+    }
+
+    /**
+     * @param SplObserver $observer
+     */
+    public function detach(SplObserver $observer): void
+    {
+        $this->observers->detach($observer);
+    }
+
+    /**
+     * SplObjectStorageに登録されたオブザーバを取り出して通知する
+     */
+    public function notify(): void
+    {
+        $observers = $this->observers;
+        $observers->rewind();
+        while ($observers->valid()) {
+            $observers->current()->update($this);
+            $observers->next();
+        }
+    }
+
+    /**
+     * 気候情報をセットする
+     * @param float $temperature
+     * @param float $humidity
+     * @param float $pressure
+     */
+    public function setMeasurements(float $temperature, float $humidity, float $pressure): void
+    {
+        $this->temperature = $temperature;
+        $this->humidity = $humidity;
+        $this->pressure = $pressure;
+        $this->measurementsChanged();
+    }
+
+    /**
+     * 更新された設定値が設定されたら通知を送る
+     */
+    private function measurementsChanged(): void
+    {
+        $this->notify();
+    }
+
+    /**
+     * @return float
+     */
+    public function getTemperature(): float
+    {
+        return $this->temperature;
+    }
+
+    /**
+     * @return float
+     */
+    public function getHumidity(): float
+    {
+        return $this->humidity;
+    }
+}
+```
+
+```php
+<?php
+
+use SplObserver;
+use SplSubject;
+
+class CurrentConditionDisplay implements SplObserver
+{
+    private float $temperature;
+    private float $humidity;
+    private SplSubject $weatherData;
+
+    /**
+     * CurrentConditionDisplay constructor.
+     * @param SplSubject $weatherData
+     */
+    public function __construct(SplSubject $weatherData)
+    {
+        $this->weatherData = $weatherData;
+        $weatherData->attach($this);
+    }
+
+    public function display(): void
+    {
+        echo "現在の気象状況:温度{$this->temperature}度 湿度{$this->humidity}%\n";
+    }
+
+    public function update(SplSubject $subject): void
+    {
+        if ($subject instanceof WeatherData) {
+            $this->temperature = $subject->getTemperature();
+            $this->humidity = $subject->getHumidity();
+            $this->display();
+        }
+    }
+}
+```
+
+```php
+$weatherData = new WeatherData();
+$currentDisplay = new CurrentConditionDisplay($weatherData);
+$statisticsDisplay = new StatisticsDisplay($weatherData);
+$weatherData->setMeasurements(27.0, 65, 30.4);
+$weatherData->detach($currentDisplay);
+$weatherData->notify();
+```
