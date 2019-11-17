@@ -1,7 +1,15 @@
 ## Decoratorパターンとは  
 > Decoratorパターンはオブジェクトに付加的な責務を動的に付与する。デコレータはサブクラス化の代替となる、柔軟な機能拡張手段を提供する。
 
-設計は強力だが必ずしも柔軟な設計や保守性のある設計につながるわけではない。  
+## スターバズコーヒー
+![](https://github.com/kyamashiro/head-first-design-pattern/blob/master/decorator/uml/diagram-9386827256633633053.png)  
+
+
+継承を使って飲み物を増やすのはクラス爆発や硬直した設計になる。
+
+![](https://raw.githubusercontent.com/kyamashiro/head-first-design-pattern/master/decorator/uml/diagram-9487813812142294481.png)
+
+継承は強力だが、必ずしも柔軟な設計や保守性のある設計につながるわけではない。  
 継承をしないで再利用を実現するにはコンポジションと委譲を使う。  
 サブクラス化で振る舞いを継承すると、すべてのサブクラスが同じ振る舞いを継承しなければいけない。  
 しかし、コンポジションを使ってオブジェクトの振る舞いを拡張すると、振る舞いの拡張を動的に行うことができる。既存コードを変更するのではなく新しいコードを記述することで新しい機能を追加できる。  
@@ -14,18 +22,26 @@
 **開放･閉鎖原則に従うと新しいレベルの抽象化が導入され、それによってコードが複雑になる。そのため、設計の中で最も変化する可能性が高い部分に注目し、この原則を適用する。
 すべての部分に開放･閉鎖原則を適用することは無駄であり、結果的に複雑で理解しにくいコードになる可能性がある。**
 
-## スターバズコーヒー
-![](https://github.com/kyamashiro/head-first-design-pattern/blob/master/decorator/uml/diagram-9386827256633633053.png)  
-
-
-継承を使って飲み物を増やすのはクラス爆発や硬直した設計になる。
-
-![](https://raw.githubusercontent.com/kyamashiro/head-first-design-pattern/master/decorator/uml/diagram-9487813812142294481.png)
-
-
 ## デコレータを使って飲み物の注文を構築する
 
 ![](https://raw.githubusercontent.com/kyamashiro/head-first-design-pattern/master/decorator/uml/diagram-8172972279058275905.png)
+
+```php
+<?php
+
+$espresso = new Espresso();
+// エスプレッソ $ 1.99
+print_r("{$espresso->getDescription()} $ {$espresso->cost()}\n");
+
+// エスプレッソをインスタンス化し、それをトッピングでラップする
+$house_blend = new Mocha(new HouseBlend());
+// ハウスブレンドコーヒー, モカ $ 1.09
+print_r("{$house_blend->getDescription()} $ {$house_blend->cost()}\n");
+
+$house_blend_whip = new Whip(new Mocha(new HouseBlend()));
+// ハウスブレンドコーヒー, モカ, ホイップ $ 1.59
+print_r("{$house_blend_whip->getDescription()} $ {$house_blend_whip->cost()}\n");
+```
 
 
 ## Decoratorパターンのデメリット  
