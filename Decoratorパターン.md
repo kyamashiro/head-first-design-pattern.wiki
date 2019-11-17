@@ -25,3 +25,15 @@
 ## デコレータを使って飲み物の注文を構築する
 
 ![](https://raw.githubusercontent.com/kyamashiro/head-first-design-pattern/master/decorator/uml/diagram-8172972279058275905.png)
+
+
+## Decoratorパターンのデメリット  
+
+[JavaのIOはデコレータパターン](https://stackoverflow.com/questions/6366385/use-cases-and-examples-of-gof-decorator-pattern-for-io)
+
+> "利点は、ニーズに合わせて1つまたは複数のさまざまなデコレータを使用してストリームをデコレートできる自由があることです。...
+ストリームを閉じようとしているときは、一番外側のデコレータを閉じるだけで十分です。クローズコールを一番下まで委譲します。"  
+https://codeday.me/jp/qa/20181225/84820.html
+
+設計に柔軟性を付加するが、多数の小さなクラスができてしまい利用者にとってわかりにくくなってしまう。  
+[Javaのファイル入出力関係のクラス/インタフェースについて整理する](https://qiita.com/anqooqie/items/0ac128f52e2e5153f727)
