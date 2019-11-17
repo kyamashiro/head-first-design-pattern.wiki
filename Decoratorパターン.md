@@ -12,7 +12,8 @@
 すべての部分に開放･閉鎖原則を適用することは無駄であり、結果的に複雑で理解しにくいコードになる可能性がある。**
 
 ## スターバズコーヒー
-![](https://github.com/kyamashiro/head-first-design-pattern/blob/master/decorator/uml/diagram-9386827256633633053.png)
+![](https://github.com/kyamashiro/head-first-design-pattern/blob/master/decorator/uml/diagram-9386827256633633053.png)  
+
 継承を使って飲み物を増やすのはクラス爆発や硬直した設計になる。
 
 ## デコレータを使って飲み物の注文を構築する
