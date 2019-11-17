@@ -1,3 +1,5 @@
+> Decoratorパターンはオブジェクトに付加的な責務を動的に付与する。デコレータはサブクラス化の代替となる、柔軟な機能拡張手段を提供する。
+
 設計は強力だが必ずしも柔軟な設計や保守性のある設計につながるわけではない。  
 継承をしないで再利用を実現するにはコンポジションと委譲を使う。  
 サブクラス化で振る舞いを継承すると、すべてのサブクラスが同じ振る舞いを継承しなければいけない。  
@@ -14,6 +16,12 @@
 ## スターバズコーヒー
 ![](https://github.com/kyamashiro/head-first-design-pattern/blob/master/decorator/uml/diagram-9386827256633633053.png)  
 
+
 継承を使って飲み物を増やすのはクラス爆発や硬直した設計になる。
 
+![](https://raw.githubusercontent.com/kyamashiro/head-first-design-pattern/master/decorator/uml/diagram-9487813812142294481.png)
+
+
 ## デコレータを使って飲み物の注文を構築する
+
+![](https://raw.githubusercontent.com/kyamashiro/head-first-design-pattern/master/decorator/uml/diagram-8172972279058275905.png)
