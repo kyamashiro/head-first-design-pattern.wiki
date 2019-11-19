@@ -24,7 +24,9 @@
 
 ## デコレータを使って飲み物の注文を構築する
 
-![](https://raw.githubusercontent.com/kyamashiro/head-first-design-pattern/master/decorator/uml/diagram-8172972279058275905.png)
+![](https://github.com/kyamashiro/head-first-design-pattern/blob/master/decorator/uml/diagram-13724714225305221611.png?raw=true)
+
+デコレータはラップするオブジェクトに振る舞いを追加する。Beverageクラスのコンポーネントをデコレータでラップすることで機能を追加する。
 
 ```php
 <?php
@@ -54,3 +56,6 @@ https://codeday.me/jp/qa/20181225/84820.html
 
 設計に柔軟性を付加するが、多数の小さなクラスができてしまい利用者にとってわかりにくくなってしまう。  
 [Javaのファイル入出力関係のクラス/インタフェースについて整理する](https://qiita.com/anqooqie/items/0ac128f52e2e5153f727)
+
+## 参考
+* [Decoratorパターン徹底解説](https://www.oracle.com/webfolder/technetwork/jp/javamagazine/Java-ND18-DecoratorDesignPattern-ja.pdf)
