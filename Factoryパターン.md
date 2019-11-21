@@ -63,3 +63,36 @@ class SimplePizzaFactory
     }
 }
 ```
+SimplePizzaFactoryはクライアントのためにピザを作成する。
+スタティックで実装するとインスタンス化する必要がないスタティックファクトリーにもできる。
+
+```php
+<?php
+
+class PizzaStore
+{
+    private SimplePizzaFactory $factory;
+
+    /**
+     * PizzaStore constructor.
+     * @param SimplePizzaFactory $factory
+     */
+    public function __construct(SimplePizzaFactory $factory)
+    {
+        $this->factory = $factory;
+    }
+
+    public function orderPizza(string $type): Pizza
+    {
+        $pizza = $this->factory->createPizza($type);
+
+        $pizza->prepare();
+        $pizza->bake();
+        $pizza->cut();
+        $pizza->box();
+        return $pizza;
+    }
+}
+```
+
+newをファクトリオブジェクトの作成メソッドに置き換えることで具象クラスのインスタンス化がなくなる。
