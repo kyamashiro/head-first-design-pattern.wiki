@@ -16,3 +16,50 @@ if ($picnic) {
 こういった実装は変更や拡張の際にコードを見直し何を追加すべきか検証する必要がある。多くの場合、このようなコードがアプリケーションの各部分に分散し、その結果、保守と更新が困難になり間違いを犯しやすくなる。
 
 インターフェースに対してコーディングすると将来システムに起こりうる多数の変更を分離できる。また、多態性によってインターフェースを実装した任意の新しいクラスを動作させることができる。
+
+## オブジェクトの作成をカプセル化する
+
+```php
+<?php
+    public function orderPizza(string $type): Pizza
+    {
+        // 変動しやすい要素
+        if ($type === 'チーズ') {
+            $pizza = new CheesePizza();
+        } elseif ($type === 'ペパロニ') {
+            $pizza = new PepperoniPizza();
+        } elseif ($type === 'クラム') {
+            $pizza = new ClamPizza();
+        } elseif ($type === '野菜') {
+            $pizza = new VeggiPizza();
+        }
+
+        // 変動しにくい要素
+        $pizza->prepare();
+        $pizza->bake();
+        $pizza->cut();
+        $pizza->box();
+        return $pizza;
+    }
+```
+
+ピザのオブジェクト作成をカプセル化するクラスを定義する。
+```php
+<?php
+class SimplePizzaFactory
+{
+    public function createPizza(string $type): Pizza
+    {
+        if ($type === 'チーズ') {
+            $pizza = new CheesePizza();
+        } elseif ($type === 'ペパロニ') {
+            $pizza = new PepperoniPizza();
+        } elseif ($type === 'クラム') {
+            $pizza = new ClamPizza();
+        } elseif ($type === '野菜') {
+            $pizza = new VeggiPizza();
+        }
+        return $pizza;
+    }
+}
+```
