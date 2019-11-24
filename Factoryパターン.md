@@ -126,7 +126,7 @@ Pizzaのインスタンスを作成するファクトリメソッドはcreatePiz
 
 class NYStylePizzaStore extends PizzaStore
 {
-    function createPizza(PizzaType $type): Pizza
+    public function createPizza(PizzaType $type): Pizza
     {
         if ($type->equals(PizzaType::CHEEZE())) {
             return new NYStyleCheezePizza();
@@ -267,7 +267,7 @@ class NYPizzaIngredientFactory implements PizzaIngredientFactory
 {
     public function createDough(): Dough
     {
-        return new ThinCrusDough();
+        return new ThinCrustDough();
     }
 
     public function createSauce(): Sauce
@@ -369,3 +369,9 @@ $cheesePizza->getName();
 ```
 
 AbstractFactoryによってクライアントが抽象インターフェースを使って、実際に作成される具体的な製品を知ることなく関連するいち製品を作成できる。
+
+## FactoryMethodパターンとAbstractFactoryパターンの違い
+
+* 共通点はオブジェクトの生成が目的なこと。  
+* FactoryMethodパターンは継承を利用する。オブジェクトを作成するためのファクトリメソッドを実装したサブクラスに移譲する。  
+* AbstractFactoryパターンはオブジェクトコンポジションを利用する。オブジェクト生成をファクトリインターフェースで公開されたメソッドで実装する。
