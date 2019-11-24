@@ -202,6 +202,9 @@ class DependentPizzaStore
     }
 }
 ```
+
+![](https://github.com/kyamashiro/head-first-design-pattern/blob/master/Factory/uml/diagram-18115656639693355098.png)
+
 オブジェクトを直接インスタンス化すると、その具象クラスに依存することになる。
 DependentPizzaStoreクラスはファクトリに委譲するのではなく、すべてのピザオブジェクトを直接作成している。
 
@@ -216,6 +219,9 @@ PizzaStoreは高水準コンポーネントであり、ピザの実装は低水�
 ## 原則を適用する
 PizzaStoreの問題は、orderPizza()メソッドで実際に具象ピザクラスをインスタンス化しているため、すべてのピザの種類に依存していること。
 orderPizzaメソッドからインスタンス化を取り除くためにFactoryMethodパターンを使う。
+
+![](https://github.com/kyamashiro/head-first-design-pattern/blob/master/Factory/uml/diagram-12490776877532814770.png)
+
 FactoryMethodパターンを使うと、高水準コンポーネントであるPizzaStoreと低水準コンポーネントである具象ピザクラスたちが抽象であるピザクラスに依存させることができる。上から下へ向かう依存関係図が逆転し、高水準モジュールと低水準モジュールの両方が抽象に依存するようになる。
 
 ## 依存性逆転の原則に従うための指針
@@ -367,6 +373,8 @@ $nyPizzaStore = new NYPizzaStore();
 $cheesePizza = $nyPizzaStore->orderPizza(PizzaType::CHEEZE());
 $cheesePizza->getName();
 ```
+
+![](https://github.com/kyamashiro/head-first-design-pattern/blob/master/Factory/uml/diagram-14822206992612237038.png)
 
 AbstractFactoryによってクライアントが抽象インターフェースを使って、実際に作成される具体的な製品を知ることなく関連するいち製品を作成できる。
 
