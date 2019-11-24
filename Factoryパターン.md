@@ -236,7 +236,8 @@ Abstract Factoryパターンは具象クラスを指定することなく、一�
 
 ### 食材を変更できるようにする
 
-抽象ファクトリは一連の製品を作成するためのインターフェースを提供する。
+抽象ファクトリは一連の製品を作成するためのインターフェースを提供する。  
+PizzaIngredientFactoryインターフェースはすべての具象ファクトリが実装する必要のあるインターフェースを定義する。  
 
 ```php
 <?php
@@ -256,6 +257,8 @@ interface PizzaIngredientFactory
     public function createClam(): Clams;
 }
 ```
+
+具象ピザファクトリはそれぞれの食材のオブジェクトの作成方法を知っている。
 
 ```php
 <?php
