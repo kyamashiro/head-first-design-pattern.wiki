@@ -374,7 +374,7 @@ $cheesePizza = $nyPizzaStore->orderPizza(PizzaType::CHEEZE());
 $cheesePizza->getName();
 ```
 
-![](https://github.com/kyamashiro/head-first-design-pattern/blob/master/Factory/uml/diagram-14822206992612237038.png)
+![](https://github.com/kyamashiro/head-first-design-pattern/blob/master/Factory/uml/diagram-2701497222855251957.png?raw=true)
 
 AbstractFactoryによってクライアントが抽象インターフェースを使って、実際に作成される具体的な製品を知ることなく関連するいち製品を作成できる。
 
