@@ -17,7 +17,7 @@ if ($picnic) {
 
 インターフェースに対してコーディングすると将来システムに起こりうる多数の変更を分離できる。また、多態性によってインターフェースを実装した任意の新しいクラスを動作させることができる。
 
-## オブジェクトの作成をカプセル化する
+## SimpleFactoryパターン
 
 ```php
 <?php
@@ -96,3 +96,45 @@ class PizzaStore
 ```
 
 newをファクトリオブジェクトの作成メソッドに置き換えることで具象クラスのインスタンス化がなくなる。
+
+## FactoryMethodパターン
+
+```php
+<?php
+
+abstract class PizzaStore
+{
+    public function orderPizza(PizzaType $type): Pizza
+    {
+        $pizza = $this->createPizza($type);
+        $pizza->prepare();
+        $pizza->bake();
+        $pizza->cut();
+        $pizza->box();
+
+        return $pizza;
+    }
+
+    // Pizzaのインスタンスを作成するファクトリメソッド
+    // 抽象メソッドなので、サブクラスでオブジェクト作成の実装をする
+    abstract function createPizza(PizzaType $type): Pizza;
+}
+```
+
+```php
+<?php
+
+class NYStylePizzaStore extends PizzaStore
+{
+    function createPizza(PizzaType $type): Pizza
+    {
+        if ($type->equals(PizzaType::CHEEZE())) {
+            return new NYStyleCheezePizza();
+        } elseif ($type->equals(PizzaType::VEGE())) {
+            return new NYStyleVeggiePizza();
+        }
+    }
+}
+```
+
+ファクトリメソッドはオブジェクト作成に対処し、オブジェクト作成をサブクラス内にカプセル化する。
