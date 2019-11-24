@@ -232,5 +232,137 @@ newを使用すると、具象クラスへの参照を保持することにな�
 
 ## AbstractFactoryパターン
 
+Abstract Factoryパターンは具象クラスを指定することなく、一連の関連オブジェクトや依存オブジェクトを作成するためのインターフェースを提供する。
+
 ### 食材を変更できるようにする
 
+抽象ファクトリは一連の製品を作成するためのインターフェースを提供する。
+
+```php
+<?php
+
+interface PizzaIngredientFactory
+{
+    public function createDough(): Dough;
+
+    public function createSauce(): Sauce;
+
+    public function createCheese(): Cheese;
+
+    public function createVeggies(): array;
+
+    public function createPepperoni(): Pepperoni;
+
+    public function createClam(): Clams;
+}
+```
+
+```php
+<?php
+
+class NYPizzaIngredientFactory implements PizzaIngredientFactory
+{
+    public function createDough(): Dough
+    {
+        return new ThinCrusDough();
+    }
+
+    public function createSauce(): Sauce
+    {
+        return new MarinaraSauce();
+    }
+
+    public function createCheese(): Cheese
+    {
+        return new ReggianoCheese();
+    }
+
+    public function createVeggies(): array
+    {
+        return [new Garlic(), new Onion(), new Mushroom(), new RedPepper()];
+    }
+
+    public function createPepperoni(): Pepperoni
+    {
+        return new SlicedPepperoni();
+    }
+
+    public function createClam(): Clams
+    {
+        return new FreshClams();
+    }
+}
+```
+
+```php
+<?php
+
+class NYPizzaStore extends PizzaStore
+{
+    /**
+     * Pizzaのインスタンスを作成するファクトリメソッド
+     * 抽象メソッドなので、サブクラスでオブジェクト作成の実装をする
+     * cratePizzaメソッドの振る舞いの定義はサブクラスに任せる
+     * @param PizzaType $type
+     * @return Pizza
+     */
+    protected function createPizza(PizzaType $type): Pizza
+    {
+        $ingredientFactory = new NYPizzaIngredientFactory();
+
+        if ($type->equals(PizzaType::CHEEZE())) {
+            $pizza = new CheesePizza($ingredientFactory);
+            $pizza->setName('ニューヨークスタイルチーズピザ');
+        }
+
+        return $pizza;
+    }
+}
+```
+
+```php
+<?php
+
+class CheesePizza extends Pizza
+{
+    private PizzaIngredientFactory $ingredientFactory;
+
+    /**
+     * CheesePizza constructor.
+     * @param PizzaIngredientFactory $IngredientFactory
+     */
+    public function __construct(PizzaIngredientFactory $IngredientFactory)
+    {
+        $this->ingredientFactory = $IngredientFactory;
+    }
+
+    public function prepare(): void
+    {
+        $this->dough = $this->ingredientFactory->createDough();
+        $this->sauce = $this->ingredientFactory->createSauce();
+        $this->cheese = $this->ingredientFactory->createCheese();
+        $this->veggies = $this->ingredientFactory->createVeggies();
+
+        echo "{$this->name}を下処理\n";
+        echo "{$this->dough->getName()}をこねる･･･\n";
+        echo "{$this->sauce->getName()}を追加･･･\n";
+        echo "トッピングを追加:\n";
+        foreach ($this->veggies as $veggy) {
+            echo "{$veggy->getName()}\n";
+        }
+    }
+}
+```
+コンストラクタにファクトリを注入することで様々なスタイルのピザを提供する。  
+
+### クライアント側のコード
+
+```php
+<?php
+
+$nyPizzaStore = new NYPizzaStore();
+$cheesePizza = $nyPizzaStore->orderPizza(PizzaType::CHEEZE());
+$cheesePizza->getName();
+```
+
+AbstractFactoryによってクライアントが抽象インターフェースを使って、実際に作成される具体的な製品を知ることなく関連するいち製品を作成できる。
