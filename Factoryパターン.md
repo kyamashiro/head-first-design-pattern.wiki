@@ -117,7 +117,7 @@ abstract class PizzaStore
 
     // Pizzaのインスタンスを作成するファクトリメソッド
     // 抽象メソッドなので、サブクラスでオブジェクト作成の実装をする
-    abstract function createPizza(PizzaType $type): Pizza;
+    abstract protected function createPizza(PizzaType $type): Pizza;
 }
 ```
 
@@ -138,3 +138,17 @@ class NYStylePizzaStore extends PizzaStore
 ```
 
 ファクトリメソッドはオブジェクト作成に対処し、オブジェクト作成をサブクラス内にカプセル化する。
+すべてのFactoryパターンはオブジェクト作成をカプセル化する。Factory Methodパターンは、作成するオブジェクトをサブクラスに決定させることによってオブジェクト作成をカプセル化する。
+
+```php
+<?php
+
+$nyStore = new NYStylePizzaStore();
+$chicagoStore = new ChicagoStylePizzaStore();
+
+$pizza = $nyStore->orderPizza(PizzaType::CHEEZE());
+echo "イーサンの注文は{$pizza->getName()}\n";
+echo "\n";
+$pizza = $chicagoStore->orderPizza(PizzaType::CHEEZE());
+echo "ジョエルの注文は{$pizza->getName()}\n";
+```
