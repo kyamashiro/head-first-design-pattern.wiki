@@ -17,7 +17,7 @@ $kitchenRoomLightOn = new LightOnCommand($kitchenRoomLight);
 $kitchenRoomLightOff = new LightOffCommand($kitchenRoomLight);
 $stereoOnWithCDCommand = new StereoOnWithCDCommand($stereo);
 $stereoOffWithCDCommand = new StereoOffWithCDCommand($stereo);
-が実行される
+
 // Commandをセット
 // Invokerはコマンドを保持する
 $remoteControl->setCommand(0, $livingRoomLightOn, $livingRoomLightOff);
